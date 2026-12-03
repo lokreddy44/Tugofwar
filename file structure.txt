@@ -1,0 +1,36 @@
+tug-of-war-math/
+├── client/                         # React + Vite + Tailwind CSS frontend
+│   ├── public/
+│   ├── src/
+│   │   ├── components/
+│   │   │   ├── TeamPanel.jsx       # Team 1 / Team 2 prompt, input & 0-9 keypad
+│   │   │   ├── TugArena.jsx        # Center timer, scores, dotted line & rope
+│   │   │   ├── RopeCharacters.jsx  # SVG blue & red teams pulling the rope
+│   │   │   ├── SetupModal.jsx      # Operation (+, -, ×), range & timer settings
+│   │   │   ├── WinnerOverlay.jsx   # End-of-match banner & Play Again trigger
+│   │   │   └── Leaderboard.jsx     # Recent matches fetched from Express/MongoDB
+│   │   ├── utils/
+│   │   │   └── questionGenerator.js# Arithmetic problem generator by mode/level
+│   │   ├── services/
+│   │   │   └── matchApi.js         # API calls (POST /api/matches, GET /api/matches)
+│   │   ├── App.jsx                 # Main game loop, rope physics & layout
+│   │   ├── index.css               # Tailwind CSS entry point
+│   │   └── main.jsx                # React root mount
+│   ├── .env                        # VITE_API_URL=http://localhost:5000
+│   ├── package.json
+│   └── vite.config.js
+│
+├── server/                         # Node.js + Express + MongoDB backend
+│   ├── config/
+│   │   └── db.js                   # Mongoose connection setup
+│   ├── controllers/
+│   │   └── matchController.js      # Create match & fetch leaderboard logic
+│   ├── models/
+│   │   └── Match.js                # Mongoose schema for match results
+│   ├── routes/
+│   │   └── matchRoutes.js          # REST endpoints (/api/matches)
+│   ├── .env                        # PORT=5000, MONGO_URI=...
+│   ├── package.json
+│   └── server.js                   # Express app entry point
+│
+└── README.md
